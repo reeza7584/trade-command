@@ -1,0 +1,199 @@
+.daily-loss-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid #cde9e2;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #edf9f6, #f8fcfb);
+  box-shadow: var(--shadow-soft);
+}
+
+.daily-loss-banner--compact {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md);
+}
+
+.trade-entry-panel .daily-loss-banner {
+  margin-bottom: 1rem;
+}
+
+.daily-loss-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.daily-loss-body {
+  display: grid;
+  gap: 0.28rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.daily-loss-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.daily-loss-kicker {
+  margin: 0;
+  font-size: 0.69rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
+.daily-loss-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid #bfe5d6;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-accent-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.daily-loss-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.daily-loss-message {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+.daily-loss-note {
+  margin: 0.12rem 0 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+/* One loss recorded today: amber caution state. */
+
+.daily-loss-banner[data-state="warning"] {
+  border-color: #f0dba8;
+  background: linear-gradient(135deg, #fff8e8, #fffdf7);
+}
+
+.daily-loss-banner[data-state="warning"] .daily-loss-icon {
+  background: #fbe7bd;
+  color: var(--color-warning);
+}
+
+.daily-loss-banner[data-state="warning"] .daily-loss-kicker {
+  color: var(--color-warning);
+}
+
+.daily-loss-banner[data-state="warning"] .daily-loss-count {
+  border-color: #edd39a;
+  color: var(--color-warning);
+}
+
+.daily-loss-banner[data-state="warning"] .daily-loss-title {
+  color: #5f4500;
+}
+
+/* Two losses recorded today: prominent red lock state. */
+
+.daily-loss-banner[data-state="locked"] {
+  border: 2px solid #d92d20;
+  background: linear-gradient(135deg, #fee4e2, #fef3f2);
+  box-shadow: 0 16px 34px -24px rgba(180, 35, 24, 0.55);
+}
+
+.daily-loss-banner[data-state="locked"] .daily-loss-icon {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.daily-loss-banner[data-state="locked"] .daily-loss-kicker {
+  color: #9b1c13;
+}
+
+.daily-loss-banner[data-state="locked"] .daily-loss-count {
+  border-color: #f3b6b0;
+  background: rgba(255, 255, 255, 0.8);
+  color: #9b1c13;
+}
+
+.daily-loss-banner[data-state="locked"] .daily-loss-title {
+  font-size: 1.04rem;
+  letter-spacing: 0.015em;
+  color: #8f1d14;
+}
+
+.daily-loss-banner[data-state="locked"] .daily-loss-message {
+  color: #7a1c14;
+  font-weight: 600;
+}
+
+.daily-loss-banner[data-state="locked"] .daily-loss-note {
+  color: #7a1c14;
+}
+
+/* Distinguish a daily-lock block from an in-flight save on the submit button. */
+
+.primary-button[data-locked="true"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .daily-loss-banner {
+    gap: 0.7rem;
+    padding: 0.85rem;
+  }
+
+  .daily-loss-icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .daily-loss-title {
+    font-size: 0.92rem;
+  }
+
+  .daily-loss-banner[data-state="locked"] .daily-loss-title {
+    font-size: 0.96rem;
+  }
+
+  .daily-loss-message {
+    font-size: 0.79rem;
+  }
+}

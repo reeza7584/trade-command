@@ -1,0 +1,143 @@
+.instruments-view {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.instruments-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.instruments-toolbar .view-context {
+  max-width: 100%;
+  border-radius: 14px;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.instrument-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.instrument-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface-muted);
+}
+
+.instrument-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.instrument-symbol {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.instrument-provider {
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.instrument-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.63rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.instrument-status--verified {
+  background: var(--color-positive-soft);
+  color: var(--color-positive);
+}
+
+.instrument-status--unverified {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.instrument-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.5rem 0.85rem;
+}
+
+.instrument-fact {
+  min-width: 0;
+}
+
+.instrument-fact dt {
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.instrument-fact dd {
+  margin-top: 0.08rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.instrument-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.instruments-view .form-status {
+  margin-bottom: 0.85rem;
+}
+
+.modal-dialog--wide {
+  width: min(760px, calc(100vw - 2rem));
+  overflow-y: auto;
+}
+
+.instrument-form-grid {
+  gap: 0.75rem 0.85rem;
+}
+
+.field-textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+@media (max-width: 620px) {
+  .instrument-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .instruments-toolbar .primary-button {
+    width: 100%;
+  }
+
+  .instrument-card-head {
+    flex-direction: column;
+  }
+}

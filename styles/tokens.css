@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui,
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --color-canvas: #f2f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafb;
+  --color-surface-strong: #eef2f5;
+
+  --color-ink: #0f2135;
+  --color-ink-soft: #2f4358;
+  --color-muted: #55697d;
+  --color-faint: #64768a;
+
+  --color-border: #dce4eb;
+  --color-border-strong: #c7d3de;
+
+  --color-brand-950: #071a2c;
+  --color-brand-900: #0c2742;
+  --color-brand-800: #123757;
+  --color-brand-700: #184a70;
+  --color-brand-600: #1f608c;
+
+  --color-accent: #0f8a7a;
+  --color-accent-strong: #0a6b61;
+  --color-accent-soft: #e6f7f3;
+  --color-mint: #5fe3ce;
+
+  --color-positive: #147a55;
+  --color-positive-soft: #e8f7f0;
+  --color-negative: #b42318;
+  --color-negative-soft: #fdecea;
+  --color-warning: #765200;
+  --color-warning-soft: #fff6e2;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  --shadow-soft: 0 1px 2px rgba(15, 33, 53, 0.04);
+  --shadow-card: 0 1px 2px rgba(15, 33, 53, 0.04),
+    0 18px 40px -28px rgba(15, 33, 53, 0.22);
+  --shadow-account: 0 28px 56px -32px rgba(7, 26, 44, 0.62);
+
+  --sidebar-width: 264px;
+  --content-max: 1220px;
+  --gutter: clamp(1rem, 3.2vw, 2.75rem);
+  --transition: 180ms ease;
+
+  --z-sidebar: 20;
+  --z-skip: 100;
+}

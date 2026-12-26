@@ -1,0 +1,414 @@
+/* Mobile and installed-PWA compatibility: safe areas, touch targets, keyboard
+   viewport behavior, small-screen overflow guards, and install help. */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+  -webkit-tap-highlight-color: rgba(15, 138, 122, 0.18);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button,
+a,
+select,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* Safe-area aware shell regions (notches, rounded corners, home indicator). */
+
+.skip-link {
+  top: calc(0.75rem + var(--safe-top));
+  left: calc(0.75rem + var(--safe-left));
+}
+
+html[dir="rtl"] .skip-link {
+  left: auto;
+  right: calc(0.75rem + var(--safe-right));
+}
+
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  padding-top: calc(1.65rem + var(--safe-top));
+  padding-right: calc(1.15rem + var(--safe-right));
+  padding-bottom: calc(1.35rem + var(--safe-bottom));
+  padding-left: calc(1.15rem + var(--safe-left));
+}
+
+.topbar {
+  padding-right: calc(var(--gutter) + var(--safe-right));
+  padding-left: calc(var(--gutter) + var(--safe-left));
+}
+
+.main-content {
+  padding-right: calc(var(--gutter) + var(--safe-right));
+  padding-bottom: calc(2rem + var(--safe-bottom));
+  padding-left: calc(var(--gutter) + var(--safe-left));
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    height: auto;
+    padding: calc(0.72rem + var(--safe-top))
+      calc(var(--gutter) + var(--safe-right)) 0.72rem
+      calc(var(--gutter) + var(--safe-left));
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    padding-top: calc(0.7rem + var(--safe-top));
+    padding-bottom: 0.7rem;
+  }
+}
+
+/* Overflow guards for long labels, Persian copy, numbers, and tight rows. */
+
+.view-context {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.account-name,
+.panel h2,
+.empty-state p,
+.engine-facts dd,
+.guardrail-item h3,
+.guardrail-item p,
+.risk-formula,
+.risk-rule,
+.backup-copy,
+.restore-warning,
+.restore-summary dd,
+.calc-intro,
+.calc-disclaimer,
+.calc-result-status,
+.calc-field-note,
+.trade-meta,
+.ledger-meta,
+.instrument-fact dd,
+.install-section {
+  overflow-wrap: anywhere;
+}
+
+.engine-facts > div {
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+}
+
+.engine-facts dt,
+.engine-facts dd {
+  min-width: 0;
+}
+
+/* Touch targets and iOS form-control zoom prevention. */
+
+@media (max-width: 980px), (pointer: coarse) {
+  .brand {
+    min-height: 44px;
+  }
+
+  .nav-item {
+    min-height: 48px;
+  }
+
+  .language-select,
+  .account-select,
+  .secondary-button,
+  .primary-button,
+  .danger-button,
+  .text-button,
+  .backup-file-button,
+  .backup-actions--wrap .secondary-button {
+    min-height: 44px;
+  }
+
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .segmented-option span {
+    min-height: 44px;
+  }
+
+  .backup-radio {
+    min-height: 44px;
+  }
+
+  /* 16px avoids automatic page zoom when a field receives focus on iOS. */
+  .field-input,
+  .account-select,
+  .language-select,
+  .field-textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .field-input,
+  select,
+  input,
+  textarea {
+    scroll-margin-block: 7rem;
+  }
+}
+
+@media (hover: none) {
+  .primary-button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Dialogs: scroll inside the visible viewport above the on-screen keyboard. */
+
+.modal-dialog {
+  max-height: calc(100vh - 2rem);
+  max-height: min(
+    calc(100dvh - 2rem),
+    calc(var(--visual-viewport-height, 100dvh) - 1rem)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.install-help-content {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.install-help-intro {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.install-platform-note {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #c5e9e2;
+  border-radius: 12px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.install-platform-note:empty {
+  display: none;
+}
+
+.install-section {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface-muted);
+}
+
+.install-section h3 {
+  font-size: 0.96rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.install-steps {
+  display: grid;
+  gap: 0.38rem;
+  padding-inline-start: 1.35rem;
+  list-style: decimal;
+}
+
+.install-steps li {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.install-help-note,
+.install-section--note p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.install-help-note {
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.install-actions .form-status {
+  margin: 0;
+}
+
+.install-dialog-actions {
+  margin-top: 0.1rem;
+}
+
+/* Phone layout refinements. */
+
+@media (max-width: 640px) {
+  .nav-list {
+    gap: 0.15rem;
+  }
+
+  .nav-item {
+    min-width: 0;
+    min-height: 56px;
+    padding: 0.4rem 0.15rem;
+    font-size: clamp(0.64rem, 2.9vw, 0.72rem);
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .nav-item > span {
+    display: block;
+    max-width: 100%;
+  }
+
+  html[dir="rtl"] .nav-item {
+    text-align: center;
+  }
+
+  .topbar {
+    padding-top: 0.9rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .topbar h1 {
+    font-size: 1.45rem;
+  }
+
+  .topbar-status {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status-chip {
+    white-space: normal;
+    text-align: start;
+  }
+
+  .account-controls {
+    gap: 0.4rem;
+  }
+
+  .account-select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .account-controls .secondary-button {
+    flex: 1 1 auto;
+  }
+
+  .panel-head {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .panel-count {
+    white-space: normal;
+  }
+
+  .modal-dialog,
+  .modal-dialog--wide {
+    width: calc(
+      100vw - 0.75rem - var(--safe-left) - var(--safe-right)
+    );
+    max-width: none;
+    max-height: calc(100vh - 0.75rem);
+    max-height: min(
+      calc(100dvh - 0.75rem - var(--safe-top) - var(--safe-bottom)),
+      calc(var(--visual-viewport-height, 100dvh) - 0.75rem)
+    );
+    /* Anchor to the visual viewport so an on-screen keyboard cannot cover
+       the focused field or the dialog actions. */
+    margin: calc(var(--visual-viewport-top, 0px) + 0.375rem + var(--safe-top))
+      auto auto;
+    border-radius: 18px;
+  }
+
+  .account-form {
+    padding: 1rem 0.9rem calc(1rem + var(--safe-bottom));
+  }
+
+  .modal-head {
+    gap: 0.65rem;
+  }
+
+  .modal-head h2 {
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .trade-form-actions > .primary-button,
+  .trade-form-actions > .danger-button {
+    flex: 1 1 100%;
+  }
+
+  .trade-form-actions > .form-status {
+    flex-basis: 100%;
+  }
+
+  .install-help-button {
+    padding-inline: 0.65rem;
+    font-size: 0.76rem;
+  }
+
+  html[lang="fa"] .nav-item {
+    font-size: clamp(0.64rem, 2.8vw, 0.7rem);
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-grid:not(.stats-grid--journal),
+  .loading-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .status-chip {
+    font-size: 0.73rem;
+    padding-inline: 0.6rem;
+  }
+}

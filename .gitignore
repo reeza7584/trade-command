@@ -1,0 +1,121 @@
+# ---------------------------------------------------------------------------
+# TRADE COMMAND — safe Git ignore rules
+# Keep application source, tests, docs, manifest, service worker, launcher,
+# scripts, and required app icons tracked. Everything below is local-only data,
+# secrets, logs, temporary files, or build/distribution output.
+# ---------------------------------------------------------------------------
+
+# Dependencies and build/test output
+node_modules/
+coverage/
+.cache/
+dist/
+build/
+out/
+
+# Environment files, API keys, certificates, and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+.npmrc
+.netrc
+secrets/
+.secrets/
+credentials*.json
+service-account*.json
+*-credentials.json
+*.token
+
+# Personal trading databases, app/browser profiles, and local runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.mdb
+*.accdb
+*.realm
+*.ldb
+/data/
+/database/
+/databases/
+/user-data/
+/userdata/
+/browser-profile/
+/chrome-profile/
+/profiles/
+/Profile/
+/profile/
+/User Data/
+/Local Storage/
+/Session Storage/
+/IndexedDB/
+/idb/
+
+# Personal backups, exports, and manually kept copies
+trade-command-backup-*.json
+*.csv
+/backups/
+backup-*.json
+*.bak
+*.backup
+*.orig
+
+# Logs and temporary/runtime files
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.temp
+*.pid
+*.lock
+TradeCommand-launch.lock
+TradeCommand-where-node.txt
+
+# Distribution, installer, archive, and verification artifacts
+/release/
+/releases/
+/stage/
+/output/
+/verification/
+*.exe
+*.msi
+*.msix
+*.appx
+*.dmg
+*.pkg
+*.apk
+*.aab
+*.ipa
+*.zip
+*.7z
+*.rar
+*.tgz
+*.tar.gz
+*.iso
+*.lnk
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo

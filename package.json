@@ -1,0 +1,17 @@
+{
+  "name": "trade-command",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first trading capital and discipline manager.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "generate:icons": "node scripts/generate-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

@@ -1,0 +1,177 @@
+/* Localization, RTL layout, and Persian typography. No external font requests. */
+
+html[lang="fa"] {
+  --font-sans: "Vazirmatn", "Noto Sans Arabic", "Segoe UI", Tahoma,
+    "Iranian Sans", "Arial", sans-serif;
+  --font-display: "Vazirmatn", "Noto Sans Arabic", "Segoe UI", Tahoma,
+    "Iranian Sans", "Arial", sans-serif;
+}
+
+html[lang="fa"] body {
+  line-height: 1.7;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[lang="fa"] .eyebrow,
+html[lang="fa"] .nav-label,
+html[lang="fa"] .card-kicker,
+html[lang="fa"] .stat-label,
+html[lang="fa"] .calc-strip-label,
+html[lang="fa"] .calc-result dt,
+html[lang="fa"] .calc-spec-row dt,
+html[lang="fa"] .field-label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="fa"] .brand-name {
+  letter-spacing: 0.04em;
+}
+
+/* Language selector */
+
+.language-control {
+  display: inline-flex;
+  align-items: center;
+}
+
+.language-select {
+  min-height: 34px;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.language-select:hover {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Technical and financial tokens stay visually LTR and isolated in RTL. */
+
+html[dir="rtl"] .trade-symbol,
+html[dir="rtl"] .instrument-symbol,
+html[dir="rtl"] .calc-result dd,
+html[dir="rtl"] .account-balance,
+html[dir="rtl"] .risk-amount,
+html[dir="rtl"] .stat-value,
+html[dir="rtl"] .trade-pnl,
+html[dir="rtl"] .ledger-amount,
+html[dir="rtl"] .calc-account-strip strong,
+html[dir="rtl"] .calc-budget-list dd,
+html[dir="rtl"] .calc-spec-list dd,
+html[dir="rtl"] .account-meta dd,
+html[dir="rtl"] .engine-facts dd,
+html[dir="rtl"] .instrument-fact dd {
+  font-variant-numeric: tabular-nums;
+}
+
+html[dir="rtl"] .trade-symbol,
+html[dir="rtl"] .instrument-symbol {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+html[dir="rtl"] .account-select,
+html[dir="rtl"] .language-select {
+  direction: ltr;
+  text-align: right;
+}
+
+/* RTL physical-property overrides */
+
+html[dir="rtl"] .skip-link {
+  left: auto;
+  right: 0.75rem;
+}
+
+html[dir="rtl"] .sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--color-border);
+}
+
+html[dir="rtl"] .nav-tag {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .ledger-list {
+  padding-right: 0;
+  padding-left: 0.15rem;
+}
+
+html[dir="rtl"] .calc-budget-list dd {
+  text-align: left;
+}
+
+html[dir="rtl"] .calc-issue-list li {
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+html[dir="rtl"] .calc-issue-list li::before {
+  left: auto;
+  right: 0.2rem;
+}
+
+html[dir="rtl"] .engine-facts dd {
+  text-align: left;
+}
+
+html[dir="rtl"] .nav-item,
+html[dir="rtl"] .brand,
+html[dir="rtl"] .account-card-top,
+html[dir="rtl"] .risk-card-head,
+html[dir="rtl"] .panel-head,
+html[dir="rtl"] .guardrail-item,
+html[dir="rtl"] .trade-row,
+html[dir="rtl"] .ledger-row,
+html[dir="rtl"] .instrument-card-head {
+  text-align: right;
+}
+
+@media (max-width: 980px) {
+  html[dir="rtl"] .sidebar {
+    border-left: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  html[dir="rtl"] .primary-nav {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  html[dir="rtl"] .primary-nav {
+    margin-right: 0;
+  }
+}
+
+/* Persian readability on small screens */
+
+html[lang="fa"] .nav-item,
+html[lang="fa"] .secondary-button,
+html[lang="fa"] .primary-button,
+html[lang="fa"] .text-button {
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  html[lang="fa"] .nav-item {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+}
