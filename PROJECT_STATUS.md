@@ -1,40 +1,67 @@
 # TRADE COMMAND — Project Status
 
 Last updated: 2026-12-26
-Current status: **Milestone 5.1 — Cross-Platform Mobile PWA for Android and iOS complete and verified (no Capacitor, APK, IPA, or macOS changes); 174 automated tests passing. Git / GitHub preparation complete; no commit or push yet.**
+Current status: **Milestone 5.1 — Cross-Platform Mobile PWA for Android and iOS complete and verified (no Capacitor, APK, IPA, or macOS changes); 174 automated tests passing. First commit pushed to private GitHub repository `reeza7584/trade-command`.**
 Previous milestones: **Final production readiness**, **Milestone 4.1 — Daily Two-Loss Trading Lock**, **Milestone 4 — Backup, Restore & Data Export** — complete and verified
-Next milestone: first safe Git commit and private GitHub remote (not yet created); no new trading features or schema changes were added.
+Next milestone: private GitHub backup complete; no new trading features or schema changes were added.
 
 ---
 
-## Git / GitHub Preparation — 2026-12-26
+## Git / GitHub Preparation and First Private Backup — 2026-12-26
 
 ### Outcome
 
-The project is prepared for a safe first Git commit and a private GitHub
-repository. **No commit, push, remote, or staging was created**, and existing
-application business logic, database schema, tests, personal data, desktop
-shortcut, and distribution artifacts were not modified. Only `.gitignore` and
-this status document were updated for this preparation.
+The project is under version control and backed up to the private GitHub
+repository `reeza7584/trade-command`
+(`https://github.com/reeza7584/trade-command`). The initial commit includes all
+109 application source, test, asset, launcher, script, and documentation files;
+personal data, databases, backups, exports, credentials, logs, and distribution
+artifacts are excluded. No application business logic, database schema, tests,
+personal data, desktop shortcut, Windows installer, or sibling distribution
+files were modified.
 
 ### Repository and Git configuration
 
-- Git is installed: `git version 2.56.1.windows.2`.
-- Existing repository found at `.git` in the project root and kept
-  as-is (not re-initialized). Branch: `master`; no commits yet (unborn `HEAD`),
-  no remotes, no stash, no refs/objects.
-- Commit identity is **not configured**: `user.name` and `user.email` are unset
-  in both local and global config. `credential.helper=manager` is set in system
-  Git config, and `core.autocrlf=true`.
-- GitHub CLI (`gh`) is not installed and no stored GitHub credentials file was
-  found; HTTPS push will use Git Credential Manager sign-in or a browser-created
-  empty private repository.
-- Existing `.gitignore` had only minimal dependency/editor/log rules; no
-  personal data files were present in the working tree.
+- Git installed: `git version 2.56.1.windows.2`.
+- Existing repository at the project root `.git` was kept (not
+  re-initialized); branch `master` tracks `origin/master`.
+- Remote `origin`: `https://github.com/reeza7584/trade-command.git`.
+- Repository-local commit identity uses the authenticated GitHub account and
+  its GitHub noreply address: `user.name=reeza7584`,
+  `user.email=168338265+reeza7584@users.noreply.github.com`.
+- GitHub authentication is stored in the OS keyring via GitHub CLI
+  (`gh auth status`: logged in as `reeza7584`, HTTPS git operations). No tokens,
+  passwords, one-time login codes, or credential files are stored in the
+  repository.
+- GitHub CLI was used as a verified portable release outside the repository
+  (`%TEMP%\opencode\gh-cli\`, not committed); authentication was completed by
+  the user in the browser device flow.
+
+### Sensitive-information redaction and scan
+
+- All local Windows username references and absolute workstation paths in
+  `README.md` and `PROJECT_STATUS.md` were replaced with portable relative or
+  environment-relative paths (for example `..\trade-command-dist\`,
+  `%TEMP%\opencode\`, `Desktop\TRADE COMMAND.lnk`,
+  `%SystemRoot%\System32\wscript.exe`, or repository-relative paths). No Windows
+  username remains in the documentation.
+- Re-scanned all 109 files (104 text files and 5 binary icons) for private keys,
+  GitHub/AWS/Slack/Google/OpenAI-style tokens, JWTs, password/secret
+  assignments, connection strings, emails, phone-like strings, local user
+  paths, and the workstation username:
+  - **0 credential, token, or personal-data matches** in text files; the only
+    email-shaped matches are the GitHub noreply commit identity above. A CSS
+    test regex using `auto` was a non-sensitive false positive for the
+    drive-letter pattern, not a path.
+  - **0 sensitive matches** in binary icon assets.
+- `git check-ignore -v --no-index` verified that representative personal
+  databases, backups/exports, `.env`/credential files, browser profiles, logs,
+  temporary files, and distribution artifacts are excluded, while all required
+  source/assets remain included. The staged set was exactly **109 files**.
 
 ### Safe .gitignore
 
-`.gitignore` now documents and excludes:
+`.gitignore` documents and excludes:
 
 - dependencies/build/test cache output (`node_modules/`, `coverage/`,
   `dist/`, `build/`, `out/`, `.cache/`);
@@ -45,7 +72,8 @@ this status document were updated for this preparation.
 - personal trading databases and local app/browser data (`*.db`, `*.sqlite*`,
   `*.mdb`, `*.accdb`, `*.realm`, `*.ldb`, `/data/`, `/database(s)/`,
   `/user-data/`, `/browser-profile/`, `/chrome-profile/`, `/profiles/`,
-  `/IndexedDB/`, `/idb/`);
+  `/Profile/`, `/profile/`, `/User Data/`, `/Local Storage/`,
+  `/Session Storage/`, `/IndexedDB/`, `/idb/`);
 - backups and exports (`trade-command-backup-*.json`, `*.csv`, `/backups/`,
   `backup-*.json`, `*.bak`, `*.backup`, `*.orig`);
 - logs and runtime/temporary files (`*.log`, `logs/`, `tmp/`, `temp/`,
@@ -57,69 +85,28 @@ this status document were updated for this preparation.
 - editor and OS files (`.vscode/`, `.idea/`, `.DS_Store`, `Thumbs.db`, swap
   files).
 
-Verified with `git check-ignore -v --no-index` that representative excluded
-paths match these rules and required files (`.gitignore`, `package.json`,
-`manifest.webmanifest`, `sw.js`, `index.html`, docs, all `assets/icons/*`
-including `icon-180.png` and `trade-command.ico`, `src/` including
-`src/backup/`, `launcher/`, `scripts/`, and tests) are **not** ignored. The
-eligible untracked file set remained **109 files**, with no previously tracked
-files (repository has no commits) and no ignored files present in the working
-tree.
+Personal/owner data lives outside the repository and was **not touched**: the
+desktop shortcut `TRADE COMMAND.lnk` under the user profile's Desktop folder
+and the existing sibling distribution tree `..\trade-command-dist\`.
 
-### Sensitive-information scan (pre-commit)
+### First private backup — commit and push verification
 
-Scanned all 109 project text files and binary icon assets for private keys,
-GitHub/AWS/Slack/Google/OpenAI-style tokens, JWTs, password/secret assignments,
-connection strings, emails, phone-like strings, and local user paths:
-
-- **No API keys, tokens, private keys, passwords, connection strings, emails,
-  or personal trading records/databases** were found.
-- Binary icons contained none of the scanned sensitive patterns.
-- Local Windows workstation paths containing the account name were redacted
-  from `README.md` and `PROJECT_STATUS.md` and replaced with portable relative or
-  environment-relative paths (for example `..\trade-command-dist\`,
-  `%TEMP%\opencode\`, or repository-relative paths). No Windows username remains
-  in the documentation.
-- Personal/owner data lives outside the repository and was **not touched**:
-  the desktop shortcut `TRADE COMMAND.lnk` under the user profile's Desktop
-  folder and the existing sibling distribution tree `..\trade-command-dist\`.
-
-### Commands for the first safe commit and private GitHub repo (not run yet)
-
-Run from the repository root. Replace the placeholders before running.
-
-```powershell
-# 1. Confirm repository state and ignore rules
-git status --short --branch
-git check-ignore -v node_modules/x .env data/trades.db trade-command-backup-2026-12-26.json trade-command-trades-2026-12-26.csv logs/app.log output/Setup.exe
-
-# 2. Set a repository-local commit identity (currently unset)
-git config --local user.name "Your Name"
-git config --local user.email "YOUR_GITHUB_EMAIL_OR_NOREPLY"
-
-# 3. Stage and review exactly what will be committed
-git add .
-git status --short
-git diff --cached --stat
-git diff --cached --name-only
-
-# 4. Create the first commit
-git commit -m "Initial commit: TRADE COMMAND Milestone 5.1 mobile PWA"
-
-# 5. Create an EMPTY private repository on github.com (no README/license/
-#    .gitignore) named e.g. trade-command, then connect and push:
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/<PRIVATE_REPO_NAME>.git
-git push -u origin master
-```
-
-- Optional `main` branch instead of `master`: run `git branch -M main` before
-  the first commit, then `git push -u origin main`.
-- Optional GitHub CLI flow after installing `gh`: `gh auth login` and
-  `gh repo create <PRIVATE_REPO_NAME> --private --source . --remote origin --push`.
-- Set the GitHub repository to **Private**; never commit `.env`, tokens, real
-  personal trading exports, databases, browser profiles, logs, or installers.
-- Git Credential Manager will prompt for GitHub authentication on first push;
-  do not paste tokens into repository files.
+- Initial commit: `27238948a2503d5425dc217865c480715739963e` (`2723894`),
+  message `Initial commit: TRADE COMMAND Milestone 5.1 mobile PWA` — 109 files
+  changed, 32,432 insertions, authored as `reeza7584
+  <168338265+reeza7584@users.noreply.github.com>`.
+- Staged file list reviewed before commit: 109 files, 0 unstaged changes,
+  0 untracked files remaining, 0 disallowed paths.
+- `git push -u origin master` succeeded; local `master` tracks `origin/master`.
+- GitHub API verification: `private=True`, `visibility=private`, default branch
+  `master`, remote tree contains **109 files** with `truncated=False`, and
+  0 disallowed files on the remote. The three `src/backup/*.js` paths are
+  intentional application source, not personal backup data.
+- `git ls-remote origin` matches local `HEAD`:
+  `27238948a2503d5425dc217865c480715739963e`.
+- This status update is committed and pushed as a follow-up commit on `master`.
+- Personal data, credentials, tokens, and the Windows username are not included
+  in the repository or this document.
 
 ---
 
