@@ -9,6 +9,97 @@ vanilla HTML, CSS, JavaScript (ES modules), IndexedDB, and a service worker.
 
 ---
 
+## Milestone 5.2 — Public GitHub Pages Deployment (2026-12-26)
+
+### Live deployment
+
+- **Public app URL:** https://reeza7584.github.io/trade-command/
+- **Public source repository:** https://github.com/reeza7584/trade-command
+- **Hosting configuration:** GitHub Pages from the existing repository, `master`
+  branch, root `/` (`legacy` build), with **HTTPS enforced** and no custom
+  domain (`CNAME`). The `http://` URL and the bare `/trade-command` path
+  redirect to the HTTPS trailing-slash URL.
+- **No app-code changes:** no new deploy repository, GitHub Actions workflow,
+  Capacitor/APK/IPA, native wrapper, trading-logic change, schema change, or
+  Windows installer rebuild was added. All manifest, asset, and service-worker
+  paths remain relative, so the live service-worker scope is `/trade-command/`.
+
+### Pre-publication security audit
+
+Before the repository was made public, the complete Git history and repository
+contents were audited: **130 reachable Git objects** (109 blobs, 19 trees,
+2 commits), **1 branch** (`master`), **0 tags**, and **109 tracked files**
+(104 text files plus 5 binary icon assets: four PNGs and one ICO). No
+unreachable objects or extra refs were found.
+
+- **0** private keys, API keys/tokens (GitHub, AWS, Google, OpenAI, Slack),
+  JWTs/bearer tokens, authenticated URLs, connection strings, cookies, or
+  credential/secret assignments.
+- **0** personal trading records, account data, databases, backups/exports,
+  browser profiles, logs, or installers in the repository or history.
+- **0** local workstation usernames, absolute user-profile paths, phone
+  numbers, or card-like data; the only email-shaped value is the GitHub
+  noreply commit identity (`168338265+reeza7584@users.noreply.github.com`).
+- `.env` references occur only in `.gitignore` and documentation;
+  `%LOCALAPPDATA%` occurs only in historical Windows documentation
+  (`%LOCALAPPDATA%\Programs\TRADE COMMAND` and
+  `%LOCALAPPDATA%\TRADE COMMAND\Profile`), not as a current workstation path or
+  secret.
+- Git config, refs, remote tree, and working tree matched expectations; local
+  personal data lives outside the repository and `.gitignore` continues to
+  exclude personal databases, backups, exports, credentials, profiles, logs,
+  and installers.
+- **Result: clean.** Repository visibility was changed from private to public
+  only after the audit passed.
+
+### Deployment verification
+
+- **Anonymous GitHub access:** repository page and API return `200`;
+  `private=false`, `visibility=public`, `default_branch=master`,
+  `has_pages=true`. Pages metadata reports `status=built`,
+  `build_type=legacy`, `source=master:/`, `public=true`, `https_enforced=true`.
+- **HTTPS and MIME checks:** the live site returns `200` with valid TLS
+  (`ssl_verify_result=0`), `Strict-Transport-Security`, and correct content
+  types (`text/html; charset=utf-8`, `application/manifest+json; charset=utf-8`,
+  `application/javascript; charset=utf-8`, `text/css; charset=utf-8`,
+  `image/png`, `image/svg+xml`, `image/vnd.microsoft.icon`).
+- **Automated tests:** `node --test` — **174 passed, 0 failed, 0 skipped**.
+- **Public-HTTPS browser verification**
+  (`..\trade-command-dist\verification\verify-public-pages.mjs` →
+  `..\trade-command-dist\verification\public-pages-result.json`):
+  **`pass: true`, 44/44 checks** in fresh headless Chrome profiles against
+  `https://reeza7584.github.io/trade-command/`.
+  - Secure context (`https:` + `isSecureContext`), manifest (`start_url` and
+    `scope` `./`), icons, asset requests all under `/trade-command/`, service
+    worker registration/scope, and cache `trade-command-shell-v11` with exactly
+    **71 entries**.
+  - Clean first run: welcome view visible, dashboard hidden, and zero accounts,
+    trades, ledger entries, daily stats, or instruments in IndexedDB.
+  - Install-help UI, 320 px dialog fit/touch targets, synthetic
+    `beforeinstallprompt`, account creation, four routes, trade entry and
+    persistence, JSON backup download/restore, offline reload from cache,
+    cached route navigation, Persian RTL, and iPhone/iPad UA scenarios.
+  - Public HTTPS offline reload succeeds with a single v11 cache, controlled
+    service worker, and no requests outside `/trade-command/`.
+
+### Milestone 5.2 limitations
+
+- Verification uses headless Chrome with Android/iPhone/iPad UA and device
+  emulation; no physical Android/iOS device, real iOS Safari, app-store
+  install, or real tap/notch/keyboard interaction was tested.
+- The public repository exposes all **109 tracked files** by design (source,
+  tests, docs, scripts, launcher). Personal data, databases, backups, browser
+  profiles, credentials, and installers remain excluded from Git.
+- GitHub Pages (`legacy` builder) rebuilds on each push to `master`; updates
+  can take a minute or more to propagate, and Pages availability, TLS, and edge
+  caching are controlled by GitHub. There is no CI workflow, custom domain, or
+  separate staging environment.
+- App data remains local per browser profile/origin/device with no cloud sync.
+  Clearing browser data deletes local records; use JSON backup/restore. The
+  existing Windows installer was not rebuilt.
+
+---
+
 ## Milestone 5.1 — Cross-Platform Mobile PWA (Android & iOS)
 
 ### Implemented
@@ -102,17 +193,19 @@ Persian (RTL).
 
 ### Free HTTPS static hosting and subpath deployment
 
-Only the static app files need to be hosted: `index.html`,
-`manifest.webmanifest`, `sw.js`, `assets/`, `styles/`, and `src/`. Do **not**
-upload `tests/`, `scripts/`, `launcher/`, `README.md`, `PROJECT_STATUS.md`, or
-any personal backup files or trading data.
+For a separate static-only host, only the static app files are needed:
+`index.html`, `manifest.webmanifest`, `sw.js`, `assets/`, `styles/`, and
+`src/`. The public GitHub Pages deployment uses the existing exposed repository
+directly from the `master` root, so all tracked files are public by design; do
+**not** track personal backup files, databases, or trading data (see
+`.gitignore`).
 
 - **Root or subpath:** `manifest.webmanifest` uses relative
   `id`/`start_url`/`scope` (`./`), `index.html` references assets relatively
   (`./...`), and `sw.js` registers with relative scope `./`. The app can
   therefore be served at a domain root or a static-host project subpath (for
-  example `https://<user>.github.io/trade-command/`), where its service-worker
-  scope becomes `/trade-command/`.
+  example `https://reeza7584.github.io/trade-command/`), where its
+  service-worker scope becomes `/trade-command/`.
 - **Free static hosts:** GitHub Pages, Cloudflare Pages, Netlify, or similar
   free HTTPS static hosting can serve the files as-is. No History API routing
   or server rewrites are needed. HTTPS with a publicly trusted certificate is
@@ -128,9 +221,10 @@ any personal backup files or trading data.
   ```
 
   A bare `/trade-command` request redirects (`308`) to `/trade-command/`.
-- **No public deployment was performed by this milestone.** This README does
-  not contain a live URL; publishing is a separate user decision. Never upload
-  personal JSON backups or browser profile data.
+- **Public deployment (Milestone 5.2):** the app is live at
+  **https://reeza7584.github.io/trade-command/** via GitHub Pages from the
+  public repository's `master` branch root, with HTTPS enforced. Never commit
+  personal JSON backups, databases, or browser profile data.
 
 ### Mobile verification summary
 
@@ -146,7 +240,9 @@ any personal backup files or trading data.
   reload, cached route navigation, and `/trade-command/` subpath deployment with
   service-worker scope and offline reload.
 - Physical iOS/Android devices, real iOS Safari, notches/on-screen keyboards,
-  and public HTTPS hosting were not available, so those remain unverified.
+  and real device installation were not available, so those remain unverified;
+  public HTTPS deployment was verified separately in Milestone 5.2 (44/44
+  public-HTTPS checks passing).
 
 ### Mobile limitations
 
@@ -686,6 +782,8 @@ node scripts/generate-icons.mjs
 
 ### Install on Android or iOS (no APK/IPA)
 
+Public HTTPS app: **https://reeza7584.github.io/trade-command/**.
+
 - **Android (Chrome):** open the app once from HTTPS or localhost, then use
   Chrome's menu → **Install app** / **Add to Home screen** (or the in-app
   **Install & offline help** dialog → **Install app** when Chrome offers the
@@ -714,7 +812,8 @@ dashboard still works, but offline caching/PWA installation will not activate.
 
 ## Verify the offline PWA behavior
 
-1. Open **http://localhost:4173** and wait for the status chip to read
+1. Open **https://reeza7584.github.io/trade-command/** (or
+   **http://localhost:4173** locally) and wait for the status chip to read
    **Offline ready**.
 2. Open browser DevTools → **Application**:
    - **Service Workers** shows `sw.js` as activated.

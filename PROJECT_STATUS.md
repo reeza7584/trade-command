@@ -1,18 +1,163 @@
 # TRADE COMMAND — Project Status
 
 Last updated: 2026-12-26
-Current status: **Milestone 5.1 — Cross-Platform Mobile PWA for Android and iOS complete and verified (no Capacitor, APK, IPA, or macOS changes); 174 automated tests passing. First commit pushed to private GitHub repository `reeza7584/trade-command`.**
-Previous milestones: **Final production readiness**, **Milestone 4.1 — Daily Two-Loss Trading Lock**, **Milestone 4 — Backup, Restore & Data Export** — complete and verified
-Next milestone: private GitHub backup complete; no new trading features or schema changes were added.
+Current status: **Milestone 5.2 — Public GitHub Pages deployment complete: pre-publication Git history security audit passed, repository `reeza7584/trade-command` is public, the app is live with enforced HTTPS at https://reeza7584.github.io/trade-command/, 174 automated tests pass, and 44/44 public-HTTPS browser checks pass.**
+Previous milestones: **Milestone 5.1 — Cross-Platform Mobile PWA (Android & iOS)**, **Final production readiness**, **Milestone 4.1 — Daily Two-Loss Trading Lock**, **Milestone 4 — Backup, Restore & Data Export** — complete and verified
+Next milestone: no new trading features, schema changes, or native packaging were added; optional future work remains physical-device verification, a custom domain, or CI-based Pages deployment.
 
 ---
 
-## Git / GitHub Preparation and First Private Backup — 2026-12-26
+## Milestone 5.2 — Public GitHub Pages Deployment — 2026-12-26
 
 ### Outcome
 
-The project is under version control and backed up to the private GitHub
-repository `reeza7584/trade-command`
+TRADE COMMAND is publicly available over HTTPS at
+**https://reeza7584.github.io/trade-command/** from the existing public GitHub
+repository **https://github.com/reeza7584/trade-command**. The public app is
+served by GitHub Pages from the `master` branch root with HTTPS enforced and a
+service-worker scope of `/trade-command/`. The complete test suite (**174
+passed, 0 failed, 0 skipped**) and **44/44** public-HTTPS browser checks pass.
+
+The user explicitly approved making the existing repository public and keeping
+it as the deployment source. No app code, trading logic, database schema, tests,
+manifest, service worker, assets, launcher, Windows installer, personal data,
+or sibling distribution files were modified. Only `README.md` and
+`PROJECT_STATUS.md` were updated for this milestone.
+
+### Pre-publication security and privacy audit
+
+The audit completed before repository visibility was changed from private to
+public, covering the entire Git history, all reachable objects/blobs, all
+refs, commit metadata, tracked files, binary assets, and the remote tree:
+
+- **Inventory:** exactly **2 commits** (`2723894` and `2f2aa7f`, both authored
+  as `reeza7584 <168338265+reeza7584@users.noreply.github.com>`), **1 branch**
+  (`master`), **0 tags**, **0 extra refs**, **130 reachable objects** (109
+  blobs, 19 trees, 2 commits), and **109 tracked files** (104 text + 5 binary
+  icon assets: four PNGs and one ICO). `git fsck --full --unreachable
+  --no-reflogs` reported no errors or unreachable objects. Working tree was
+  clean with no tracked modifications, untracked files, or ignored personal
+  files inside the repository.
+- **Secrets/credentials scan:** **0** private keys, GitHub/AWS/Google/OpenAI/
+  Slack tokens, JWTs, bearer tokens, authenticated URLs, connection strings,
+  cookies, password/secret/token assignments, `.env` files, or credential
+  config entries. Remote URL contains no embedded credentials; authentication
+  remains in the OS keyring via GitHub CLI outside the repository.
+- **Personal/private data scan:** **0** personal trading records, account data,
+  databases, backups/exports, browser profiles, logs, installers, phone
+  numbers, card-like values, local workstation usernames, or absolute
+  user-profile paths. Email-shaped matches were only the GitHub noreply commit
+  identity in commit metadata and documentation.
+- **Contextual false positives:** `.env` appears only in `.gitignore` and
+  documentation; `%LOCALAPPDATA%` appears only in historical Windows
+  documentation (`%LOCALAPPDATA%\Programs\TRADE COMMAND` and
+  `%LOCALAPPDATA%\TRADE COMMAND\Profile`). Test-only legacy migration fixtures
+  contain synthetic example values (`Zora FX`, `Two-Step Classic`); production
+  code starts empty and these fixtures contain no real trading data.
+- **Binary assets:** only the four generated PNG icons and the generated
+  desktop ICO are binary; metadata/content inspection found no sensitive data.
+- **Untouched personal data:** personal databases, backups, browser profiles,
+  and distribution/installer artifacts remain outside the repository
+  (`..\trade-command-dist\`, desktop shortcut, local profile paths) and were not
+  staged, uploaded, or modified. `.gitignore` remains unchanged.
+- **Audit result: CLEAN.** Only after this result was repository visibility
+  changed with GitHub API `PATCH private=false`; anonymous checks confirmed
+  `private=false`, `visibility=public`, `has_pages=true`, and HTTP `200` on both
+  the repository page and API.
+
+### GitHub Pages configuration and deployment
+
+- Existing repository kept as the Pages source; no separate deployment repo
+  and no GitHub Actions workflow were created.
+- GitHub Pages created through the GitHub API with `source = { branch:
+  "master", path: "/" }`, `build_type: "legacy"`, `public: true`, and
+  `https_enforced: true`. No custom domain/`CNAME` and no `.nojekyll` were
+  needed; the static files serve correctly with GitHub Pages content types and
+  relative paths.
+- Initial Pages build used commit
+  `2f2aa7fd74c8baea56a12c0b5df1d737a5926a80` (`2f2aa7f`), completed as
+  `status=built` (~47 s). Pages metadata reports `status=built`,
+  `html_url=https://reeza7584.github.io/trade-command/`,
+  `source=master:/`, `public=true`, `https_enforced=true`.
+- HTTPS checks: `https://reeza7584.github.io/trade-command/` returns `200
+  text/html; charset=utf-8` with valid TLS (`ssl_verify_result=0`) and
+  `Strict-Transport-Security`. The bare `/trade-command` path returns `301` to
+  the HTTPS trailing-slash URL, and `http://` returns `301` to HTTPS.
+- MIME/content checks returned `200` with correct types for
+  `manifest.webmanifest` (`application/manifest+json; charset=utf-8`), `sw.js`
+  and JS modules (`application/javascript; charset=utf-8`), CSS
+  (`text/css; charset=utf-8`), PNG icons (`image/png`), SVG
+  (`image/svg+xml`), and ICO (`image/vnd.microsoft.icon`).
+- The documentation commit containing this status update is pushed to
+  `master`; GitHub Pages rebuilds from the new `master` HEAD. The final build
+  was re-verified after propagation, including matching served files and the
+  public browser suite below.
+
+### Verification results
+
+- **Automated:** `node --test` — **174 passed, 0 failed, 0 skipped**.
+- **Public HTTPS browser verification (fresh headless Chrome profiles,
+  Chrome DevTools Protocol):**
+  `..\trade-command-dist\verification\verify-public-pages.mjs` →
+  `..\trade-command-dist\verification\public-pages-result.json`:
+  **`pass: true`, 44/44 checks passed**, zero console exceptions or unexpected
+  dialogs, generated `2026-12-26T11:54:32.530Z` against
+  `https://reeza7584.github.io/trade-command/`.
+  - **Secure context and subpath:** HTTPS `isSecureContext=true`, manifest
+    `start_url`/`scope` `./`, manifest icons all `200 image/png`, service-worker
+    scope exactly `https://reeza7584.github.io/trade-command/`, script URL
+    `.../trade-command/sw.js`, all observed requests/resources/cache URLs inside
+    `/trade-command/`, no unexpected root-origin requests.
+  - **Cache:** `trade-command-shell-v11` is the only cache and contains exactly
+    **71 entries**, including the milestone mobile assets.
+  - **Clean first run:** welcome view visible, dashboard hidden, empty
+    IndexedDB counts (`accounts=0`, `trades=0`, `ledgerEntries=0`,
+    `dailyStats=0`, `instruments=0`) before account creation.
+  - **Android scenario:** same mobile checks as Milestone 5.1 — viewport/meta,
+    English/Persian RTL layouts at 320–412 px with no overflow, install-help
+    dialog fit/touch targets, synthetic `beforeinstallprompt` accepted once,
+    first account creation, four routes, trade entry and persistence, JSON
+    backup download and restore, offline reload with restored data, and cached
+    route navigation while offline.
+  - **iOS scenario:** iPhone UA detection, install-help guidance/dialog fit,
+    Persian RTL help, iPadOS `MacIntel` + touch detection, and standalone
+    emulation behavior.
+  - **Subpath scenario:** HTTPS bare-path redirect to trailing slash, manifest,
+    service-worker scope, cache, install help, and offline reload from the
+    public HTTPS origin with `welcome` visible.
+- **Post-push re-verification:** the final Pages build for the documentation
+  commit returned `200` with served static files hash-matching the repository;
+  the public browser verifier was rerun and remained **44/44 passing**.
+
+### Milestone 5.2 limitations
+
+- Public HTTPS verification still used headless Chrome with Android/iPhone/
+  iPad UA and device emulation; no physical Android/iOS hardware, real iOS
+  Safari, actual install prompt dialog, notch/on-screen keyboard, or app-store
+  distribution was tested.
+- The repository is now **public** and contains all 109 tracked files (including
+  source, tests, docs, scripts, and launcher) by design. Personal databases,
+  backups/exports, credentials, profiles, logs, installers, and trading history
+  remain excluded and outside the repository.
+- GitHub Pages (`legacy` builder) publishes on each push to `master`; rebuilds
+  and edge propagation can take a minute or more. There is no CI workflow,
+  custom domain, or separate staging site.
+- App data remains local to each browser profile/origin/device with no cloud
+  sync. Clearing browser data deletes local records; use JSON backup/restore.
+  The Windows installer was not rebuilt and remains the existing pre-5.1 build.
+
+---
+
+## Git / GitHub Preparation and Initial Private Backup (historical) — 2026-12-26
+
+> Historical note: this section records the initial private backup. The
+> repository was later made public after the Milestone 5.2 audit above; current
+> status and deployment details are in Milestone 5.2.
+
+### Outcome
+
+The project is under version control and was initially backed up to the private
+GitHub repository `reeza7584/trade-command`
 (`https://github.com/reeza7584/trade-command`). The initial commit includes all
 109 application source, test, asset, launcher, script, and documentation files;
 personal data, databases, backups, exports, credentials, logs, and distribution
@@ -98,8 +243,9 @@ and the existing sibling distribution tree `..\trade-command-dist\`.
 - Staged file list reviewed before commit: 109 files, 0 unstaged changes,
   0 untracked files remaining, 0 disallowed paths.
 - `git push -u origin master` succeeded; local `master` tracks `origin/master`.
-- GitHub API verification: `private=True`, `visibility=private`, default branch
-  `master`, remote tree contains **109 files** with `truncated=False`, and
+- GitHub API verification (at the time of the initial private backup):
+  `private=True`, `visibility=private`, default branch `master`, remote tree
+  contains **109 files** with `truncated=False`, and
   0 disallowed files on the remote. The three `src/backup/*.js` paths are
   intentional application source, not personal backup data.
 - `git ls-remote origin` matches local `HEAD`:
@@ -223,10 +369,10 @@ existing data was modified.
 
 ### Milestone 5.1 limitations
 
-- No physical Android or iOS device, public HTTPS host, or real iOS Safari/Xcode
-  environment was available; Android/iOS verification used headless Chrome
-  DevTools device/UA emulation. No APK, IPA, Capacitor, or macOS build was
-  produced or needed.
+- No physical Android or iOS device or real iOS Safari/Xcode environment was
+  available; Android/iOS verification used headless Chrome DevTools device/UA
+  emulation. Public HTTPS hosting was completed separately in Milestone 5.2. No
+  APK, IPA, Capacitor, or macOS build was produced or needed.
 - Installability requires a secure context (HTTPS or localhost) and one
   successful online load. Local browser storage is per-origin and per-device;
   On iOS, Safari and the home-screen app may keep separate local storage. Use
@@ -235,8 +381,9 @@ existing data was modified.
   and responsive dialog rules; actual keyboard/notch behavior still depends on
   the device browser.
 - The dev server's `BASE_PATH` option is for verifying/serving static subpath
-  deployments locally; production HTTPS hosting still needs valid TLS and the
-  correct MIME types (static hosts serve these files as-is).
+  deployments locally; production HTTPS hosting (now GitHub Pages in Milestone
+  5.2) requires valid TLS and the correct MIME types, which static hosts serve
+  these files with.
 - The existing Windows `Setup.exe` remains the pre-5.1 build and was not
   rebuilt. `packaging/build.ps1` now includes `icon-180.png` and all static
   app files, so a future rebuild will package the mobile PWA changes; rebuild
